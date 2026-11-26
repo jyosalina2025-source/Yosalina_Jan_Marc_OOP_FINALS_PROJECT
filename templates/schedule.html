@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nest | Schedule</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+{% include "_flash.html" %}
+<div class="app-layout">
+
+    {% with active_page='schedule' %}{% include "_sidebar.html" %}{% endwith %}
+
+    <main class="main-content">
+
+        {% include "_topbar.html" %}
+        {% include "_date_selector.html" %}
+
+        <section class="rooms-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Daily Schedule</h2>
+                    <p>{{ 'Today' if is_today else selected_label }}</p>
+                </div>
+
+                <div class="day-legend">
+                    <span class="legend-item"><i class="legend-swatch reserved"></i> Reserved</span>
+                    <span class="legend-item"><i class="legend-swatch pending"></i> Pending</span>
+                </div>
+            </div>
+
+            <div class="day-scroll">
+                <div class="day-grid" style="--hours: {{ hours|length }};">
+
+                    <div class="day-row day-header">
+                        <div class="day-room"></div>
+                        <div class="day-hours">
+                            {% for hour in hours %}
+                            <span>{{ hour }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    {% for room in rooms %}
+                    <div class="day-row">
+
+                        <div class="day-room">
+                            <strong>{{ room['name'] }}</strong>
+                            <small>♙ {{ room['capacity'] }} &middot; {{ room['state_label'] }}</small>
+                        </div>
+
+                        <div class="day-track {{ 'is-maintenance' if room['state'] == 'maintenance' else '' }}">
+
+                            {% if room['state'] == 'maintenance' %}
+                            <span class="track-note">Under maintenance</span>
+                            {% endif %}
+
+                            {% for bar in room['bars'] %}
+                            {% set bar_label = 'Reserved' if bar['status'] == 'Approved' else 'Pending' %}
+                            <div class="day-bar {{ bar_label|lower }}"
+                                 style="left: {{ bar['left'] }}%; width: {{ bar['width'] }}%;"
+                                 title="{{ bar['start_time'] }}–{{ bar['end_time'] }} ({{ bar_label }})">
+                                {{ bar['start_time'] }}–{{ bar['end_time'] }}
+                            </div>
+                            {% endfor %}
+
+                            {% if now_left is not none %}
+                            <div class="day-now" style="left: {{ now_left }}%;"></div>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="day-empty">No rooms have been added yet.</p>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <p class="day-note">
+                Pending requests also hold their time slot until an admin decides.
+                Use <strong>New booking</strong> to request a free slot.
+            </p>
+
+        </section>
+
+    </main>
+</div>
+</body>
+</html>

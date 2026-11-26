@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nest | Find a Room</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+{% include "_flash.html" %}
+<div class="app-layout">
+
+    {% with active_page='rooms' %}{% include "_sidebar.html" %}{% endwith %}
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        {% include "_topbar.html" %}
+
+        {% if is_admin %}
+        <!-- ADMIN DASHBOARD SUMMARY -->
+<section class="admin-summary-grid">
+
+    <div class="admin-summary-card">
+        <div class="summary-icon rooms">▦</div>
+        <div class="summary-details">
+            <p>Total Rooms</p>
+            <h2>{{ summary.total_rooms }}</h2>
+        </div>
+    </div>
+
+    <div class="admin-summary-card">
+        <div class="summary-icon available">✓</div>
+        <div class="summary-details">
+            <p>Available Rooms</p>
+            <h2>{{ summary.available_rooms }}</h2>
+        </div>
+    </div>
+
+    <div class="admin-summary-card">
+        <div class="summary-icon pending">◷</div>
+        <div class="summary-details">
+            <p>Pending Bookings</p>
+            <h2>{{ summary.pending_bookings }}</h2>
+        </div>
+    </div>
+
+    <div class="admin-summary-card">
+        <div class="summary-icon approved">✓</div>
+        <div class="summary-details">
+            <p>Approved Bookings</p>
+            <h2>{{ summary.approved_bookings }}</h2>
+        </div>
+    </div>
+
+</section>
+        {% endif %}
+
+        {% include "_date_selector.html" %}
+
+        <!-- ROOMS SECTION -->
+        <section class="rooms-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Rooms</h2>
+                    <p>{{ rooms|length }} rooms &middot; {{ 'Today' if is_today else selected_label }} &middot; Open {{ opening_time }}–{{ closing_time }}</p>
+                </div>
+
+                {% if is_today %}
+                <span class="live-indicator">● Live Status</span>
+                {% else %}
+                <span class="live-indicator">▦ {{ selected_label }}</span>
+                {% endif %}
+            </div>
+
+            <div class="room-grid">
+
+                {% for room in rooms %}
+
+                <a class="room-card"
+                   href="{{ url_for('room_information', room_name=room['name']) }}">
+
+                    <span class="room-dot {{ {'maintenance': 'unavailable', 'closed': 'closed', 'full': 'unavailable', 'in-use': 'in-use', 'partial': 'partial', 'available': 'available'}[room['state']] }}">
+                    </span>
+
+                    <h3>{{ room['name'] }}</h3>
+
+                    <p class="room-capacity">
+                        ♙ {{ room['capacity'] }} people
+                    </p>
+
+                    <p>{{ room['location'] }}</p>
+
+                    {% if room['free_windows'] and room['state'] in ['available', 'partial', 'in-use'] %}
+                    <p class="room-free">
+                        Free: {{ room['free_windows'][:2]|join(', ') }}{% if room['free_windows']|length > 2 %} +{{ room['free_windows']|length - 2 }} more{% endif %}
+                    </p>
+                    {% endif %}
+
+                    {% if room['slots'] %}
+                    <ul class="room-slots">
+                        {% for slot in room['slots'][:3] %}
+                        <li class="slot-{{ slot['status']|lower }}">
+                            {{ slot['start_time'] }}–{{ slot['end_time'] }}
+                            <small>{{ 'Reserved' if slot['status'] == 'Approved' else 'Pending' }}</small>
+                        </li>
+                        {% endfor %}
+                        {% if room['slots']|length > 3 %}
+                        <li class="slot-more">+{{ room['slots']|length - 3 }} more</li>
+                        {% endif %}
+                    </ul>
+                    {% endif %}
+
+                    <span class="room-status {{ {'maintenance': 'maintenance', 'closed': 'closed', 'full': 'full', 'in-use': 'in-use-label', 'partial': 'partial', 'available': 'available'}[room['state']] }}">
+                        {{ room['state_label'] }}
+                    </span>
+
+                </a>
+
+                {% else %}
+                    <p>No rooms have been added yet.</p>
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- STUDENT AND FACULTY SECTION -->
+{% if session["role"] in ["Student", "Faculty"] %}
+
+<section id="booking" class="rooms-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Bookings</h2>
+            <p>View your room reservations and their current status.</p>
+        </div>
+
+        <a href="{{ url_for('my_bookings') }}" class="primary-button">
+            View All
+        </a>
+    </div>
+
+    <div class="booking-list">
+
+        {% for booking in bookings %}
+
+        <div class="booking-card">
+
+            <h3>{{ booking['room_name'] }}</h3>
+
+            <p>
+                <strong>Date:</strong>
+                {{ booking['booking_date'] }}
+            </p>
+
+            <p>
+                <strong>Time:</strong>
+                {{ booking['start_time'] }} - {{ booking['end_time'] }}
+            </p>
+
+            <p>
+                <strong>Purpose:</strong>
+                {{ booking['purpose'] }}
+            </p>
+
+            <p>
+                <strong>People:</strong>
+                {{ booking['people_count'] }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+
+                <span class="booking-status status-{{ booking['status']|lower }}">
+                    {{ booking['status'] }}
+                </span>
+            </p>
+
+        </div>
+
+        {% else %}
+
+        <p>Your room reservations will appear here.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{# Top bar. Pass a title with: page_title (defaults to "Nest").
+   "New booking" carries the date being viewed (selected_date). #}
+<!-- TOPBAR -->
+<header class="topbar">
+    <h1>{{ page_title|default('Nest') }}</h1>
+
+    <div class="topbar-actions">
+
+        {% if session["role"] in ["Student", "Faculty"] %}
+            <a href="{{ url_for('my_bookings', date=selected_date) }}" class="primary-button">
+                <span>＋</span>
+                New booking</a>
+        {% endif %}
+
+        <div class="profile">
+            <div class="avatar">
+                {{ session["name"][0]|upper }}
+            </div>
+
+            <div class="profile-info">
+                <strong>{{ session["name"] }}</strong>
+                <small>{{ session["role"] }}</small>
+            </div>
+
+            {% if session.get('role') == 'Admin' %}
+            <a href="{{ url_for('admin_bookings') }}" class="manage-bookings-button">
+                Manage Bookings
+            </a>
+            {% endif %}
+
+            <a href="{{ url_for('logout') }}" class="logout-button" title="Log out">
+                ➜
+            </a>
+        </div>
+    </div>
+</header>

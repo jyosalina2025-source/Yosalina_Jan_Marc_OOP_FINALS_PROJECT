@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nest | Room Information</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="room-page">
+
+    <!-- HEADER -->
+    <header class="room-header">
+
+        <div>
+            <h1>Nest</h1>
+            <p>Room Information</p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="close-button">
+            ×
+        </a>
+
+    </header>
+
+
+    <!-- ROOM DETAILS -->
+    <main class="room-details">
+
+        <div class="room-title-row">
+
+            <div class="room-number">N</div>
+
+            <div class="room-title">
+                <h2>{{ room["name"] }}</h2>
+                <p>{{ room["location"] }}</p>
+            </div>
+
+            {% if room["status"] == "Available" %}
+                <span class="availability-pill pill-available">
+                    Available
+                </span>
+            {% elif room["status"] == "Maintenance" %}
+                <span class="availability-pill pill-maintenance">
+                    Maintenance
+                </span>
+            {% else %}
+                <span class="availability-pill pill-in-use">
+                    In Use
+                </span>
+            {% endif %}
+
+        </div>
+
+
+        <p class="room-description">
+            View the room information, capacity, amenities,
+            and reported issues below.
+        </p>
+
+
+        <!-- ROOM INFORMATION -->
+        <section class="room-section">
+
+            <div class="section-title-row">
+                <h3>ROOM INFORMATION</h3>
+            </div>
+
+            <div class="information-list">
+
+                <div class="information-item">
+                    <div class="info-icon">⌖</div>
+                    <div>
+                        <small>LOCATION</small>
+                        <strong>{{ room["location"] }}</strong>
+                    </div>
+                </div>
+
+                <div class="information-item">
+                    <div class="info-icon">♙</div>
+                    <div>
+                        <small>CAPACITY</small>
+                        <strong>{{ room["capacity"] }} People</strong>
+                    </div>
+                </div>
+
+                <div class="information-item">
+                    <div class="info-icon">●</div>
+                    <div>
+                        <small>ROOM STATUS</small>
+                        <strong>{{ room["status"] }}</strong>
+                    </div>
+                </div>
+
+                <div class="information-item">
+                    <div class="info-icon">✦</div>
+                    <div>
+                        <small>AMENITIES</small>
+                        <strong>{{ room["amenities"] }}</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ROOM ISSUES -->
+        <section class="room-section">
+
+            <div class="section-title-row">
+                <h3>ROOM ISSUES</h3>
+                <small>{{ issues|length }} Report(s)</small>
+            </div>
+
+            {% if issues %}
+
+                {% for issue in issues %}
+
+                    <div class="information-list"
+                         style="margin-bottom: 12px;">
+
+                        <div class="information-item">
+                            <div class="info-icon">⚠</div>
+
+                            <div>
+                                <small>ISSUE DESCRIPTION</small>
+                                <strong>
+                                    {{ issue["description"] }}
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="information-item">
+                            <div class="info-icon">●</div>
+
+                            <div>
+                                <small>STATUS</small>
+                                <strong>{{ issue["status"] }}</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="clear-message">
+                    No reported issues for this room.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ADMIN ONLY: REPORT ISSUE -->
+        {% if session["role"] == "Admin" %}
+
+        <section class="room-section">
+
+            <div class="section-title-row">
+                <h3>REPORT A ROOM ISSUE</h3>
+            </div>
+
+            <form
+                action="{{ url_for('add_issue', room_id=room['room_id']) }}"
+                method="POST">
+
+                <label for="description">
+                    Issue Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe the problem with this room..."
+                    rows="4"
+                    required></textarea>
+
+                <button type="submit">
+                    Submit Issue
+                </button>
+
+            </form>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- ADMIN ONLY: RESOLVE ISSUES -->
+        {% if session["role"] == "Admin" %}
+
+        <section class="room-section">
+
+            <div class="section-title-row">
+                <h3>ADMIN ISSUE MANAGEMENT</h3>
+            </div>
+
+            {% set open_issues = issues|selectattr("status", "equalto", "Open")|list %}
+
+            {% if open_issues %}
+
+                {% for issue in open_issues %}
+
+                    <form
+                        action="{{ url_for('resolve_issue', issue_id=issue['issue_id']) }}"
+                        method="POST">
+
+                        <p>{{ issue["description"] }}</p>
+
+                        <button type="submit">
+                            Mark as Resolved
+                        </button>
+
+                    </form>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="clear-message">
+                    There are no open issues to resolve.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

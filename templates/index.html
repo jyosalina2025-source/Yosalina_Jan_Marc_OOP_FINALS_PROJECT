@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nest | Find a Room</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+{% include "_flash.html" %}
+<div class="app-layout">
+
+    {% with active_page='rooms' %}
+        {% include "_sidebar.html" %}
+    {% endwith %}
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <h1>Room Overview</h1>
+
+            <div class="topbar-actions">
+
+                {% if session["role"] in ["Student", "Faculty"] %}
+                    <a href="{{ url_for('my_bookings', date=selected_date) }}" class="primary-button">
+                        <span>＋</span> 
+                        New booking</a>
+                {% endif %}
+
+                <div class="profile">
+                    <div class="avatar">
+                        {% if session.get('profile_picture') %}
+                            <img src="{{ url_for('static', filename='uploads/profile_pictures/' ~ session['profile_picture']) }}" alt="Profile picture">
+                        {% else %}
+                            {{ session["name"][0]|upper }}
+                        {% endif %}
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>{{ session["name"] }}</strong>
+                        <small>{{ session["role"] }}</small>
+                    </div>
+
+                    {% if session.get('role') == 'Admin' %}
+    <a href="{{ url_for('admin_bookings') }}" class="manage-bookings-button">
+        Manage Bookings
+    </a>
+{% endif %}
+                    <a href="{{ url_for('logout') }}" class="logout-button" title="Log out">
+                        ➜
+                    </a> 
+
+                                </div>
+        </header>
+
+        {% if is_admin %}
+        <!-- ADMIN DASHBOARD SUMMARY -->
+<section class="admin-summary-grid">
+
+    <div class="admin-summary-card">
+        <div class="summary-icon rooms">▦</div>
+        <div class="summary-details">
+            <p>Total Rooms</p>
+            <h2>{{ summary.total_rooms }}</h2>
+        </div>
+    </div>
+
+    <div class="admin-summary-card">
+        <div class="summary-icon available">✓</div>
+        <div class="summary-details">
+            <p>Available Rooms</p>
+            <h2>{{ summary.available_rooms }}</h2>
+        </div>
+    </div>
+
+    <div class="admin-summary-card">
+        <div class="summary-icon pending">◷</div>
+        <div class="summary-details">
+            <p>Pending Bookings</p>
+            <h2>{{ summary.pending_bookings }}</h2>
+        </div>
+    </div>
+
+    <div class="admin-summary-card">
+        <div class="summary-icon approved">✓</div>
+        <div class="summary-details">
+            <p>Approved Bookings</p>
+            <h2>{{ summary.approved_bookings }}</h2>
+        </div>
+    </div>
+
+</section>
+        {% endif %}
+
+        <!-- DATE SELECTOR -->
+        <form class="date-selector" method="get" action="{{ request.path }}">
+
+            {% if is_today %}
+                <span class="date-nav disabled" aria-hidden="true">‹</span>
+            {% else %}
+                <a class="date-nav" href="{{ request.path }}?date={{ prev_date }}"
+                   aria-label="Previous day">‹</a>
+            {% endif %}
+
+            <input type="date"
+                   name="date"
+                   value="{{ selected_date }}"
+                   min="{{ today }}"
+                   aria-label="Choose a date"
+                   onchange="this.form.submit()">
+
+            <a class="date-nav" href="{{ request.path }}?date={{ next_date }}"
+               aria-label="Next day">›</a>
+
+            {% if not is_today %}
+                <a class="today-link" href="{{ request.path }}">Today</a>
+            {% endif %}
+
+        </form>
+
+        <!-- ROOMS SECTION -->
+        <section class="rooms-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Rooms</h2>
+                    <p>{{ rooms|length }} rooms &middot; {{ 'Today' if is_today else selected_label }}</p>
+                </div>
+
+                {% if is_today %}
+                <span class="live-indicator">● Live Status</span>
+                {% else %}
+                <span class="live-indicator">▦ {{ selected_label }}</span>
+                {% endif %}
+            </div>
+
+            <div class="room-grid">
+
+                {% for room in rooms %}
+
+                <a class="room-card"
+                   href="{{ url_for('room_information', room_name=room['name']) }}">
+
+                    <span class="room-dot {{ {'maintenance': 'unavailable', 'in-use': 'in-use', 'partial': 'partial', 'available': 'available'}[room['state']] }}">
+                    </span>
+
+                    <h3>{{ room['name'] }}</h3>
+
+                    <p class="room-capacity">
+                        ♙ {{ room['capacity'] }} people
+                    </p>
+
+                    <p>{{ room['location'] }}</p>
+
+                    {% if room['slots'] %}
+                    <ul class="room-slots">
+                        {% for slot in room['slots'][:3] %}
+                        <li class="slot-{{ slot['status']|lower }}">
+                            {{ slot['start_time'] }}–{{ slot['end_time'] }}
+                            <small>{{ 'Reserved' if slot['status'] == 'Approved' else 'Pending' }}</small>
+                        </li>
+                        {% endfor %}
+                        {% if room['slots']|length > 3 %}
+                        <li class="slot-more">+{{ room['slots']|length - 3 }} more</li>
+                        {% endif %}
+                    </ul>
+                    {% endif %}
+
+                    <span class="room-status {{ {'maintenance': 'maintenance', 'in-use': 'in-use-label', 'partial': 'partial', 'available': 'available'}[room['state']] }}">
+                        {{ room['state_label'] }}
+                    </span>
+
+                </a>
+
+                {% else %}
+                    <p>No rooms have been added yet.</p>
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- STUDENT AND FACULTY SECTION -->
+        {% if session["role"] in ["Student", "Faculty"] %}
+
+        <section id="booking" class="rooms-section">
+            <div class="section-heading">
+                <div>
+                    <h2>My Bookings</h2>
+                    <p>Your room reservations and their current status.</p>
+                </div>
+                <a href="{{ url_for('my_bookings') }}" class="primary-button">View All</a>
+            </div>
+
+            {% for booking in bookings %}
+            <div class="booking-card">
+                <h3>{{ booking['room_name'] }}</h3>
+                <p><strong>Date:</strong> {{ booking['booking_date'] }}</p>
+                <p><strong>Time:</strong> {{ booking['start_time'] }} - {{ booking['end_time'] }}</p>
+                <p><strong>Purpose:</strong> {{ booking['purpose'] }}</p>
+                <p><strong>People:</strong> {{ booking['people_count'] }}</p>
+                <p><strong>Status:</strong>
+                    <span class="booking-status status-{{ booking['status']|lower }}">
+                        {{ booking['status'] }}
+                    </span>
+                </p>
+            </div>
+            {% else %}
+            <p>Your room reservations will appear here.</p>
+            {% endfor %}
+        </section>
+
+        {% endif %}
+
+        <!-- ADMIN SECTION -->
+        {% if is_admin %}
+         
+          
+          
+        <section id="reported-issues">
+
+            <h2>Reported Room Issues</h2>
+            <p>Review and manage reported room problems.</p>
+
+            {% for issue in issues %}
+
+            <div class="admin-issue-card">
+
+                <h3>{{ issue["room_name"] }}</h3>
+
+                <p>{{ issue["description"] }}</p>
+
+                <p>Status: {{ issue["status"] }}</p>
+
+                {% if issue["status"] == "Open" %}
+
+                <form method="POST"
+                      action="{{ url_for('resolve_issue', issue_id=issue['issue_id']) }}">
+
+                    <button type="submit">
+                        Mark as Resolved
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+            {% else %}
+
+                <p>No reported room issues yet.</p>
+
+            {% endfor %}
+
+        </section>
+
+        {% endif %}
+
+    </main>
+</div>
+</body>
+</html>

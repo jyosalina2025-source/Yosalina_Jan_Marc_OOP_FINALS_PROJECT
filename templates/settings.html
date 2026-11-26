@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nest | Settings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% include "_flash.html" %}
+<div class="app-layout">
+    {% with active_page='settings' %}{% include "_sidebar.html" %}{% endwith %}
+    <main class="main-content settings-page">
+        <header class="settings-heading">
+            <div>
+                <h1>Settings</h1>
+                <p class="settings-subtitle">Manage your account and personalize your Nest experience.</p>
+            </div>
+            <a class="back-button" href="{{ url_for('admin_dashboard') if session.get('role') == 'Admin' else url_for('home') }}">← Back to dashboard</a>
+        </header>
+
+        <section class="settings-card">
+            <div class="settings-card-heading">
+                <span class="settings-icon">♙</span>
+                <div><h2>My Profile</h2><p>Your account information</p></div>
+            </div>
+            <div class="profile-settings-layout">
+                <div class="settings-avatar">
+                    {% if user['profile_picture'] %}
+                        <img src="{{ url_for('static', filename='uploads/profile_pictures/' ~ user['profile_picture']) }}" alt="Profile picture">
+                    {% else %}{{ user['name'][0]|upper }}{% endif %}
+                </div>
+                <form class="picture-upload-form" method="POST" action="{{ url_for('update_profile_picture_route') }}" enctype="multipart/form-data">
+                    <label for="profile_picture">Profile picture</label>
+                    <input id="profile_picture" type="file" name="profile_picture" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
+                    <small>PNG, JPG, JPEG, or WEBP. Maximum file size: 2 MB.</small>
+                    <button type="submit" class="settings-primary-button">Upload picture</button>
+                </form>
+            </div>
+            <div class="settings-fields">
+                <div class="settings-field"><label>Full name</label><input type="text" value="{{ user['name'] }}" readonly></div>
+                <div class="settings-field"><label>Email address</label><input type="email" value="{{ user['email'] }}" readonly></div>
+                <div class="settings-field"><label>User ID</label><input type="text" value="{{ user_id_label }}" readonly></div>
+                <div class="settings-field"><label>Account type</label><input type="text" value="{{ user['role'] }}" readonly></div>
+            </div>
+            <p class="settings-hint">Your name, email, and User ID are read-only. Only your profile picture can be changed here.</p>
+        </section>
+
+        <section class="settings-card">
+            <div class="settings-card-heading">
+                <span class="settings-icon">♧</span>
+                <div><h2>Change Password</h2><p>Keep your account secure</p></div>
+            </div>
+            <form class="settings-form" method="POST" action="{{ url_for('change_password') }}">
+                <div class="settings-field"><label for="current_password">Current password</label><input id="current_password" type="password" name="current_password" autocomplete="current-password" required></div>
+                <div class="settings-field"><label for="new_password">New password</label><input id="new_password" type="password" name="new_password" minlength="8" autocomplete="new-password" required><small>Use at least 8 characters.</small></div>
+                <div class="settings-field"><label for="confirm_password">Confirm new password</label><input id="confirm_password" type="password" name="confirm_password" minlength="8" autocomplete="new-password" required></div>
+                <button type="submit" class="settings-primary-button">Update password</button>
+            </form>
+        </section>
+
+        <section class="settings-card">
+            <div class="settings-card-heading">
+                <span class="settings-icon">◐</span>
+                <div><h2>Appearance</h2><p>Choose how Nest looks on your device</p></div>
+            </div>
+            <form class="appearance-form" method="POST" action="{{ url_for('save_appearance') }}">
+                <label class="theme-option {{ 'selected' if user['theme'] == 'light' else '' }}">
+                    <input type="radio" name="theme" value="light" {{ 'checked' if user['theme'] == 'light' else '' }}>
+                    <span class="theme-preview light-preview"><i></i><i></i><i></i></span>
+                    <span><strong>Light mode</strong><small>Clean and bright</small></span>
+                </label>
+                <label class="theme-option {{ 'selected' if user['theme'] == 'dark' else '' }}">
+                    <input type="radio" name="theme" value="dark" {{ 'checked' if user['theme'] == 'dark' else '' }}>
+                    <span class="theme-preview dark-preview"><i></i><i></i><i></i></span>
+                    <span><strong>Dark mode</strong><small>Navy blue, easier on the eyes</small></span>
+                </label>
+                <button type="submit" class="settings-primary-button">Save appearance</button>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

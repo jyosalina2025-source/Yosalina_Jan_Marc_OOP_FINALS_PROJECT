@@ -1,0 +1,21 @@
+{# Sidebar. Set which icon is highlighted by wrapping the include:
+   {% with active_page='schedule' %}{% include "_sidebar.html" %}{% endwith %} #}
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-logo"><img src="{{ url_for('static', filename='images/nest-logo.png') }}" alt="Nest logo"></div>
+
+    <a class="nav-item {{ 'active' if active_page == 'rooms' else '' }}"
+       href="{{ url_for('admin_dashboard') if session.get('role') == 'Admin' else url_for('home') }}"
+       title="Rooms">▱</a>
+
+    <a class="nav-item {{ 'active' if active_page == 'schedule' else '' }}"
+       href="{{ url_for('schedule') }}"
+       title="Schedule">▦</a>
+
+    <a class="nav-item settings {{ 'active' if active_page == 'settings' else '' }}"
+       href="{{ url_for('settings') }}" title="Settings">⚙</a>
+<script>
+    // Apply the signed-in user's saved theme on every page using this sidebar.
+    document.body.dataset.theme = {{ current_theme|default('light')|tojson }};
+</script>
+</aside>

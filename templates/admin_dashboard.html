@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nest - Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="admin-container">
+
+        <header class="admin-header">
+            <div>
+                <h1>NEST</h1>
+                <p>Admin Dashboard</p>
+            </div>
+
+            <div>
+                <span>Welcome, {{ session["name"] }}</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </header>
+
+        <main class="admin-content">
+
+            <h2>Room Overview</h2>
+
+            <div class="admin-room-grid">
+                {% for room in rooms %}
+                    <div class="admin-room-card">
+                        <h3>{{ room["name"] }}</h3>
+                        <p>Location: {{ room["location"] }}</p>
+                        <p>Capacity: {{ room["capacity"] }}</p>
+                        <p>Status: {{ room["status"] }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <h2>Reported Room Issues</h2>
+
+            <div class="admin-issues">
+
+                {% if issues %}
+                    {% for issue in issues %}
+                        <div class="admin-issue-card">
+
+                            <h3>{{ issue["room_name"] }}</h3>
+
+                            <p>{{ issue["description"] }}</p>
+
+                            <p>
+                                Status:
+                                <strong>{{ issue["status"] }}</strong>
+                            </p>
+
+                            {% if issue["status"] == "Open" %}
+                                <form method="POST"
+                                      action="{{ url_for('resolve_issue', issue_id=issue['issue_id']) }}">
+
+                                    <button type="submit">
+                                        Mark as Resolved
+                                    </button>
+
+                                </form>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No reported room issues yet.</p>
+                {% endif %}
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{# Date selector. Needs: selected_date, today, is_today, prev_date, next_date.
+   It reloads whichever page includes it (request.path). #}
+<!-- DATE SELECTOR -->
+<form class="date-selector" method="get" action="{{ request.path }}">
+
+    {% if is_today %}
+        <span class="date-nav disabled" aria-hidden="true">‹</span>
+    {% else %}
+        <a class="date-nav" href="{{ request.path }}?date={{ prev_date }}"
+           aria-label="Previous day">‹</a>
+    {% endif %}
+
+    <input type="date"
+           name="date"
+           value="{{ selected_date }}"
+           min="{{ today }}"
+           aria-label="Choose a date"
+           onchange="this.form.submit()">
+
+    <a class="date-nav" href="{{ request.path }}?date={{ next_date }}"
+       aria-label="Next day">›</a>
+
+    {% if not is_today %}
+        <a class="today-link" href="{{ request.path }}">Today</a>
+    {% endif %}
+
+</form>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nest | My Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% include "_flash.html" %}
+
+<div class="main-content">
+    <header class="topbar">
+        <h1>My Bookings</h1>
+        <a href="{{ url_for('home') }}" class="back-button" aria-label="Back to dashboard" title="Back">⬅</a>
+    </header>
+
+    {% if session["role"] in ["Student", "Faculty"] %}
+    <section class="rooms-section">
+        <h2>Reserve a Room</h2>
+        <p class="booking-intro">Provide the room, schedule, and reason for your reservation.</p>
+
+        <form method="POST"
+              action="{{ url_for('create_booking') }}"
+              class="booking-form">
+
+            <div class="booking-field booking-field-full">
+                <label for="room_id">Select Room <span class="required-mark">*</span></label>
+                <select name="room_id" id="room_id" required>
+                    {% for room in rooms if room['status'] != 'Maintenance' %}
+                    <option value="{{ room['room_id'] }}" data-capacity="{{ room['capacity'] }}">
+                        {{ room['name'] }} - {{ room['capacity'] }} people
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="booking-field">
+                <label for="booking_date">Booking Date <span class="required-mark">*</span></label>
+                <input type="date" name="booking_date" id="booking_date"
+                       value="{{ prefill_date or '' }}" required>
+            </div>
+
+            <div class="booking-field">
+                <label for="start_time">Start Time <span class="required-mark">*</span></label>
+                <input type="time" name="start_time" id="start_time" required>
+            </div>
+
+            <div class="booking-field">
+                <label for="end_time">End Time <span class="required-mark">*</span></label>
+                <input type="time" name="end_time" id="end_time" required>
+            </div>
+
+            <div class="booking-field">
+                <label for="people_count">Number of People <span class="required-mark">*</span></label>
+                <input type="number" name="people_count" id="people_count"
+                       min="1" step="1" placeholder="Enter number of people" required>
+                <small id="capacityHint" class="booking-help"></small>
+            </div>
+
+            <div class="booking-field">
+                <label for="purpose_category">Purpose Category <span class="required-mark">*</span></label>
+                <select name="purpose_category" id="purpose_category" required>
+                    <option value="" selected disabled>Select a category</option>
+                    {% for category in [
+                        'Academic Activity',
+                        'Group Study',
+                        'Meeting',
+                        'Organization Activity',
+                        'Seminar / Workshop',
+                        'Examination',
+                        'Other'
+                    ] %}
+                    <option value="{{ category }}">{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="booking-field">
+                <label for="reserved_for">Reserved For <span class="optional-mark">(Optional)</span></label>
+                <input type="text" name="reserved_for" id="reserved_for"
+                       maxlength="120" placeholder="Person, class, or group name">
+                <small class="booking-help">Leave blank when reserving for yourself.</small>
+            </div>
+
+            <div class="booking-field booking-field-full">
+                <label for="purpose">Purpose Description <span class="required-mark">*</span></label>
+                <textarea name="purpose" id="purpose" rows="4" maxlength="500"
+                          placeholder="Explain what the room will be used for..." required></textarea>
+                <small class="booking-help">Example: Programming consultation for BSCS students.</small>
+            </div>
+
+            <div class="booking-form-actions booking-field-full">
+                <button type="submit">Submit Booking Request</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="rooms-section">
+        <h2>My Reservation History</h2>
+
+        <div class="booking-filters">
+            <input type="text" id="bookingSearch" placeholder="Search room, purpose, category, or reserved for...">
+            <select id="statusFilter">
+                <option value="All">All Reservations</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Canceled">Canceled</option>
+            </select>
+        </div>
+
+        <p id="noBookingsFound" style="display: none;">No matching reservations found.</p>
+
+        {% for booking in bookings %}
+        <div class="booking-card"
+             data-room="{{ booking['room_name']|lower }}"
+             data-purpose="{{ (booking['purpose'] ~ ' ' ~ (booking['purpose_category'] or 'Other') ~ ' ' ~ (booking['reserved_for'] or ''))|lower }}"
+             data-status="{{ booking['status'] }}">
+
+            <h3>{{ booking['room_name'] }}</h3>
+            <p><strong>Date:</strong> {{ booking['booking_date'] }}</p>
+            <p><strong>Time:</strong> {{ booking['start_time'] }} - {{ booking['end_time'] }}</p>
+            <p><strong>Purpose Category:</strong> {{ booking['purpose_category'] or 'Other' }}</p>
+            <p><strong>Purpose Description:</strong> {{ booking['purpose'] }}</p>
+            {% if booking['reserved_for'] %}
+            <p><strong>Reserved For:</strong> {{ booking['reserved_for'] }}</p>
+            {% endif %}
+            <p><strong>Number of People:</strong> {{ booking['people_count'] }}</p>
+
+            <p><strong>Status:</strong>
+                <span class="booking-status status-{{ booking['status']|lower }}">{{ booking['status'] }}</span>
+            </p>
+
+            {% if booking['can_cancel'] %}
+            <form method="POST"
+                  action="{{ url_for('cancel_user_booking', booking_id=booking['booking_id']) }}"
+                  onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                <button type="submit" class="cancel-button">Cancel Booking</button>
+            </form>
+            {% elif booking['status'] in ['Pending', 'Approved'] %}
+            <p class="booking-cancel-note">This booking has already started or passed and can no longer be canceled.</p>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('delete_user_booking', booking_id=booking['booking_id']) }}"
+                  onsubmit="return confirm('Hide this booking from your history? The admin record will remain unchanged.');">
+                <button type="submit" class="delete-button">Delete History</button>
+            </form>
+        </div>
+        {% else %}
+        <p>You have no reservations yet.</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+</div>
+
+<script>
+    const searchInput = document.getElementById("bookingSearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const bookingCards = document.querySelectorAll(".booking-card");
+    const noBookingsFound = document.getElementById("noBookingsFound");
+
+    if (searchInput && statusFilter && noBookingsFound) {
+        function filterBookings() {
+            const searchText = searchInput.value.toLowerCase();
+            const selectedStatus = statusFilter.value;
+            let visibleCount = 0;
+
+            bookingCards.forEach(function(card) {
+                const room = card.dataset.room || "";
+                const purpose = card.dataset.purpose || "";
+                const status = card.dataset.status || "";
+                const matchesSearch = room.includes(searchText) || purpose.includes(searchText);
+                const matchesStatus = selectedStatus === "All" || status === selectedStatus;
+
+                card.style.display = matchesSearch && matchesStatus ? "block" : "none";
+                if (matchesSearch && matchesStatus) visibleCount++;
+            });
+
+            noBookingsFound.style.display =
+                visibleCount === 0 && bookingCards.length > 0 ? "block" : "none";
+        }
+
+        searchInput.addEventListener("input", filterBookings);
+        statusFilter.addEventListener("change", filterBookings);
+    }
+</script>
+
+<script>
+    // Browser-side convenience checks; the database validates the booking again.
+    (function () {
+        const form = document.querySelector(".booking-form");
+        if (!form) return;
+
+        const roomSelect = document.getElementById("room_id");
+        const dateInput = document.getElementById("booking_date");
+        const startInput = document.getElementById("start_time");
+        const endInput = document.getElementById("end_time");
+        const peopleInput = document.getElementById("people_count");
+        const capacityHint = document.getElementById("capacityHint");
+
+        const now = new Date();
+        dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+            .toISOString().slice(0, 10);
+
+        function syncCapacity() {
+            const option = roomSelect.selectedOptions[0];
+            if (!option) return;
+            const capacity = parseInt(option.dataset.capacity, 10);
+            if (capacity) {
+                peopleInput.max = capacity;
+                peopleInput.title = "Maximum " + capacity + " people for this room";
+                capacityHint.textContent = "Maximum capacity: " + capacity + " people.";
+            }
+        }
+
+        function checkTimes() {
+            const invalid = startInput.value && endInput.value && endInput.value <= startInput.value;
+            endInput.setCustomValidity(invalid ? "End time must be after the start time." : "");
+        }
+
+        roomSelect.addEventListener("change", syncCapacity);
+        startInput.addEventListener("input", checkTimes);
+        endInput.addEventListener("input", checkTimes);
+        syncCapacity();
+    })();
+</script>
+</body>
+</html>

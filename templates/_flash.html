@@ -1,0 +1,47 @@
+{# Toast notifications. Include once near the top of <body> on every page:
+   {% include "_flash.html" %}
+   Flash with a category:  flash("Saved!", "success")
+   Categories: success, error, warning, info (anything else shows as info). #}
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="toast-stack" role="region" aria-label="Notifications">
+    {% for category, message in messages %}
+    {% set kind = category if category in ['success', 'error', 'warning', 'info'] else 'info' %}
+    <div class="toast toast-{{ kind }}"
+         role="{{ 'alert' if kind in ['error', 'warning'] else 'status' }}">
+        <span class="toast-icon" aria-hidden="true">
+            {{ {'success': '✓', 'error': '✕', 'warning': '!', 'info': 'i'}[kind] }}
+        </span>
+        <p class="toast-message">{{ message }}</p>
+        <button type="button" class="toast-close" aria-label="Dismiss notification">&times;</button>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    (function () {
+        document.querySelectorAll(".toast").forEach(function (toast) {
+            const slow = toast.classList.contains("toast-error") ||
+                         toast.classList.contains("toast-warning");
+            const duration = slow ? 8000 : 5000;
+            let timer;
+
+            function dismiss() {
+                clearTimeout(timer);
+                toast.classList.add("toast-hide");
+                setTimeout(function () { toast.remove(); }, 300);
+            }
+
+            function start() { timer = setTimeout(dismiss, duration); }
+
+            // Pause the countdown while the mouse is over the toast
+            toast.addEventListener("mouseenter", function () { clearTimeout(timer); });
+            toast.addEventListener("mouseleave", start);
+            toast.querySelector(".toast-close").addEventListener("click", dismiss);
+
+            start();
+        });
+    })();
+</script>
+{% endif %}
+{% endwith %}
