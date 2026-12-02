@@ -9,8 +9,9 @@
 </head>
 <body data-theme="{{ current_theme|default('light') }}">
 {% include "_flash.html" %}
-
-<div class="main-content">
+<div class="app-layout">
+{% with active_page="manage_bookings" %}{% include "_sidebar.html" %}{% endwith %}
+<main class="main-content">
 
     <header class="topbar">
         <h1>Booking Management</h1>
@@ -51,6 +52,7 @@
         </p>
 
         <!-- RESERVATION CARDS -->
+        <div class="admin-booking-grid">
         {% for booking in bookings %}
 
         <div class="admin-booking-card"
@@ -118,9 +120,11 @@
         <p id="noBookingsAtAll">No reservation requests yet.</p>
 
         {% endfor %}
+        </div>
 
     </section>
-
+    <footer class="site-footer"><strong>NEST</strong><span>Room Reservation System</span><span>© 2026 Nest. All rights reserved.</span></footer>
+</main>
 </div>
 
 <script>
