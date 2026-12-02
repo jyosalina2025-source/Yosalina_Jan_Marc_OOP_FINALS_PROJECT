@@ -47,12 +47,6 @@
                         <strong>{{ session["name"] }}</strong>
                         <small>{{ session["role"] }}</small>
                     </div>
-
-                    {% if session.get('role') == 'Admin' %}
-    <a href="{{ url_for('admin_bookings') }}" class="manage-bookings-button">
-        Manage Bookings
-    </a>
-{% endif %}
                     <a href="{{ url_for('logout') }}" class="logout-button" title="Log out">
                         ➜
                     </a> 
