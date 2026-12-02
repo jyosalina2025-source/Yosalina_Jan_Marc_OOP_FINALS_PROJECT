@@ -9,8 +9,10 @@
 <body data-theme="{{ current_theme|default('light') }}">
 {% include "_flash.html" %}
 
-<div class="main-content">
-    <header class="topbar">
+<div class="app-layout">
+    {% with active_page="bookings" %}{% include "_sidebar.html" %}{% endwith %}
+    <main class="main-content booking-page">
+    <header class="topbar booking-page-topbar">
         <h1>My Bookings</h1>
         <a href="{{ url_for('home') }}" class="back-button" aria-label="Back to dashboard" title="Back">⬅</a>
     </header>
@@ -96,8 +98,8 @@
         </form>
     </section>
 
-    <section class="rooms-section">
-        <h2>My Reservation History</h2>
+    <section class="rooms-section booking-history-section">
+        <div class="section-heading"><div><h2>My Reservation History</h2><p>Track your requests, update upcoming reservations, and review past activity.</p></div></div>
 
         <div class="booking-filters">
             <input type="text" id="bookingSearch" placeholder="Search room, purpose, category, or reserved for...">
@@ -112,8 +114,9 @@
 
         <p id="noBookingsFound" style="display: none;">No matching reservations found.</p>
 
+        <div class="booking-history-grid">
         {% for booking in bookings %}
-        <div class="booking-card"
+        <div class="booking-card booking-history-card"
              data-room="{{ booking['room_name']|lower }}"
              data-purpose="{{ (booking['purpose'] ~ ' ' ~ (booking['purpose_category'] or 'Other') ~ ' ' ~ (booking['reserved_for'] or ''))|lower }}"
              data-status="{{ booking['status'] }}">
@@ -151,8 +154,10 @@
         {% else %}
         <p>You have no reservations yet.</p>
         {% endfor %}
+        </div>
     </section>
     {% endif %}
+</main>
 </div>
 
 <script>
@@ -174,7 +179,7 @@
                 const matchesSearch = room.includes(searchText) || purpose.includes(searchText);
                 const matchesStatus = selectedStatus === "All" || status === selectedStatus;
 
-                card.style.display = matchesSearch && matchesStatus ? "block" : "none";
+                card.hidden = !(matchesSearch && matchesStatus);
                 if (matchesSearch && matchesStatus) visibleCount++;
             });
 

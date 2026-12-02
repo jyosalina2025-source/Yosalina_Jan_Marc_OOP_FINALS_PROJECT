@@ -2146,3 +2146,106 @@ body[data-theme="dark"] .room-status.maintenance{background:#654B2D;color:#FFE5B
 body[data-theme="dark"] .room-status.partial{background:#65552E;color:#FFE9B2}
 @media(max-width:900px){.sidebar{width:76px;align-items:center;padding:18px 10px}.sidebar .nav-item{width:46px;justify-content:center;padding:9px;font-size:21px}.sidebar .nav-item .nav-label{display:none}.main-content{margin-left:76px;padding:24px 18px}.booking-card-grid,.admin-booking-grid{grid-template-columns:1fr}.site-footer{flex-wrap:wrap}.auth-shell{grid-template-columns:1fr;max-width:520px}.auth-brand-panel{min-height:210px;padding:28px}.auth-brand-panel h2{font-size:25px}}
 @media(max-width:520px){.auth-container{padding:12px}.auth-card{padding:30px 22px}.room-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.room-card{min-height:108px}.site-footer{padding:16px 4px}}
+
+/* ADMIN LAYOUT REDESIGN — retain Fresh Nest palette */
+.sidebar{width:224px;padding:22px 15px;align-items:stretch;background:var(--nest-forest,#174A45)}
+.sidebar-logo{width:48px;height:48px;align-self:center;margin-bottom:18px;flex:0 0 auto}
+.sidebar-navigation{display:flex;flex-direction:column;gap:8px}
+.sidebar .nav-item{width:100%;min-height:48px;height:auto;display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:11px 14px;border-radius:12px;color:#D0E1D9;text-decoration:none;font-size:14px;font-weight:650;transition:background .18s ease,transform .18s ease}
+.sidebar .nav-icon{width:24px;flex:0 0 24px;text-align:center;font-size:21px;line-height:1}
+.sidebar .nav-label{display:inline;line-height:1.25}
+.sidebar .nav-item:hover{color:#fff;background:rgba(255,255,255,.11);transform:translateX(2px)}
+.sidebar .nav-item.active{color:#fff;background:#32685D;box-shadow:inset 3px 0 0 var(--nest-gold,#E9BE68)}
+.sidebar .settings{margin-top:auto}
+.main-content{margin-left:224px;width:calc(100% - 224px);min-width:0;padding:34px clamp(20px,3vw,42px)}
+.admin-page-topbar{align-items:center;margin-bottom:30px}
+.admin-page-topbar h1{margin:3px 0 7px;color:var(--nest-forest,#174A45);font-size:clamp(25px,3vw,32px);letter-spacing:-.035em}
+.admin-eyebrow,.admin-card-kicker{margin:0;color:var(--nest-teal,#4F9D89);font-size:10px;font-weight:800;letter-spacing:.14em}
+.admin-page-subtitle{margin:0;color:var(--nest-muted,#71827D);line-height:1.5}
+.admin-profile{gap:11px;padding:8px 12px 8px 8px;border-color:var(--nest-border,#DCE7E0);border-radius:13px}
+.admin-profile .profile-info strong{font-size:12px}.admin-profile .profile-info small{font-size:10px}
+.admin-bookings-section{max-width:1500px}
+.admin-bookings-heading{align-items:flex-end;gap:16px}
+.admin-bookings-heading h2{margin:0 0 6px;font-size:20px;font-weight:750;color:var(--nest-ink,#263B38)}
+.admin-bookings-heading p{margin:0;color:var(--nest-muted,#71827D)}
+.admin-back-link{color:var(--nest-forest,#174A45);font-weight:700;text-decoration:none;white-space:nowrap;padding:9px 13px;border-radius:10px;background:var(--nest-mint,#E5F2EB)}
+.admin-back-link:hover{background:#D5E9DD}
+.admin-booking-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,250px);gap:14px;margin:22px 0 18px;padding:16px;border:1px solid var(--nest-border,#DCE7E0);border-radius:15px;background:rgba(255,255,255,.72)}
+.admin-search-field,.admin-status-field{display:flex;flex-direction:column;gap:7px;min-width:0;color:var(--nest-muted,#71827D);font-size:11px;font-weight:750}
+.admin-booking-filters input,.admin-booking-filters select{width:100%;min-width:0;min-height:44px;padding:10px 13px;border:1px solid var(--nest-border,#DCE7E0);border-radius:10px;background:#fff;color:var(--nest-ink,#263B38);font:inherit;font-size:13px}
+.admin-booking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
+.admin-booking-card{min-width:0;margin:0;padding:19px;border:1px solid var(--nest-border,#DCE7E0);border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(23,74,69,.055)}
+.admin-booking-card[hidden]{display:none!important}
+.admin-card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:13px}
+.admin-card-heading h3{margin:5px 0 0;color:var(--nest-forest,#174A45);font-size:17px;line-height:1.3}
+.admin-card-heading .booking-status{flex:0 0 auto}
+.admin-purpose-highlight{margin:0 0 14px;padding:13px 14px;border:1px solid #D7E9DC;border-left:4px solid var(--nest-teal,#4F9D89);border-radius:11px;background:#EEF6F0}
+.admin-purpose-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.admin-purpose-description,.admin-purpose-reserved{overflow-wrap:anywhere}
+.admin-purpose-reserved{margin-top:9px;color:var(--nest-ink,#263B38);font-size:12px}
+.admin-booking-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.admin-booking-details p{display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;color:var(--nest-muted,#71827D);font-size:11px}
+.admin-booking-details p span{font-weight:650}
+.admin-booking-details p strong{color:var(--nest-ink,#263B38);font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.admin-booking-details .admin-detail-value{font-size:11px}
+.admin-booking-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px;padding-top:14px;border-top:1px solid var(--nest-border,#DCE7E0)}
+.admin-booking-actions form{flex:1 1 120px;margin:0}
+.admin-booking-actions button{width:100%;min-height:43px;border:0;border-radius:10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+.admin-booking-actions button:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(23,74,69,.13)}
+.approve-booking-button{background:#DDF2E6;color:#216B4B}.reject-booking-button{background:#FCE7E3;color:#A8443D}
+.admin-empty-state{padding:22px;border:1px dashed var(--nest-border,#DCE7E0);border-radius:13px;color:var(--nest-muted,#71827D);text-align:center}
+body[data-theme="dark"] .admin-page-topbar h1,body[data-theme="dark"] .admin-bookings-heading h2{color:#F0F5F1}
+body[data-theme="dark"] .admin-page-subtitle,body[data-theme="dark"] .admin-bookings-heading p{color:#C1D2C9}
+body[data-theme="dark"] .admin-booking-filters{background:#203A34;border-color:#36564D}
+body[data-theme="dark"] .admin-booking-card{background:#203A34;border-color:#36564D}
+body[data-theme="dark"] .admin-card-heading h3,body[data-theme="dark"] .admin-booking-details p strong,body[data-theme="dark"] .admin-purpose-reserved{color:#E8F0EB}
+body[data-theme="dark"] .admin-booking-details p,body[data-theme="dark"] .admin-empty-state{color:#C1D2C9}
+body[data-theme="dark"] .admin-booking-actions{border-color:#36564D}
+body[data-theme="dark"] .approve-booking-button{background:#285541;color:#C6F0D6}
+body[data-theme="dark"] .reject-booking-button{background:#633B3B;color:#FFD7D3}
+body[data-theme="dark"] .admin-back-link{background:#29483F;color:#D8F0E3}
+@media(max-width:900px){.sidebar{width:76px;padding:18px 10px;align-items:center}.sidebar .nav-item{width:48px;min-height:48px;justify-content:center;padding:9px}.sidebar .nav-label{display:none}.main-content{margin-left:76px;width:calc(100% - 76px);padding:24px 18px}.admin-booking-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.admin-page-topbar{align-items:flex-start;flex-direction:column}.admin-profile{align-self:stretch;width:fit-content}.admin-booking-filters{grid-template-columns:1fr}.admin-bookings-heading{align-items:flex-start;flex-direction:column}.admin-booking-details{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.main-content{padding:20px 12px}.admin-booking-card{padding:15px}.admin-card-heading{flex-direction:column}.admin-booking-details{grid-template-columns:1fr}}
+
+
+/* STUDENT & FACULTY PAGE POLISH — shared Fresh Nest layout */
+.booking-page{min-width:0}
+.booking-page-topbar{margin-bottom:24px}
+.booking-page .rooms-section{max-width:1280px}
+.booking-page .booking-intro{max-width:680px;color:var(--nest-muted);line-height:1.6}
+.booking-page .booking-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:24px;border:1px solid var(--nest-border);border-radius:18px;background:#fff;box-shadow:0 4px 16px rgba(23,74,69,.045)}
+.booking-page .booking-field{min-width:0}
+.booking-page .booking-field-full{grid-column:1/-1}
+.booking-page .booking-field label{display:block;margin-bottom:7px;color:var(--nest-ink);font-size:12px;font-weight:750}
+.booking-page .booking-field input,.booking-page .booking-field select,.booking-page .booking-field textarea{width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid var(--nest-border);border-radius:10px;background:#FBFCFA;color:var(--nest-ink);font:inherit;font-size:13px}
+.booking-page .booking-field textarea{min-height:112px;resize:vertical}
+.booking-page .booking-form-actions{display:flex;justify-content:flex-end}
+.booking-page .booking-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,230px);gap:12px;margin:18px 0}
+.booking-page .booking-filters input,.booking-page .booking-filters select{width:100%;min-width:0;min-height:44px;padding:10px 13px;border:1px solid var(--nest-border);border-radius:10px;background:#fff;color:var(--nest-ink)}
+.booking-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.booking-history-card{min-width:0;margin:0;padding:18px;border:1px solid var(--nest-border);border-radius:15px;background:#fff;box-shadow:0 4px 14px rgba(23,74,69,.05)}
+.booking-history-card[hidden]{display:none!important}
+.booking-history-card h3{color:var(--nest-forest);font-size:16px}
+.booking-history-card p{overflow-wrap:anywhere;line-height:1.55}
+.booking-history-card form{display:inline-flex;margin:8px 8px 0 0}
+.booking-history-card button{min-height:40px;padding:10px 15px;border:0;border-radius:9px;font-weight:700;cursor:pointer}
+.booking-history-card .cancel-button{background:#FCE7E3;color:#A8443D}
+.booking-history-card .delete-button{background:#E5F2EB;color:#285F4E}
+body[data-theme="dark"] .booking-page .booking-form,body[data-theme="dark"] .booking-history-card{background:#203A34;border-color:#36564D;color:#E8F0EB}
+body[data-theme="dark"] .booking-page .booking-field label,body[data-theme="dark"] .booking-history-card h3{color:#F0F5F1}
+body[data-theme="dark"] .booking-page .booking-intro{color:#C1D2C9}
+body[data-theme="dark"] .booking-page .booking-filters input,body[data-theme="dark"] .booking-page .booking-filters select{background:#192F2A;color:#F0F5F1;border-color:#456258}
+body[data-theme="dark"] .booking-history-card .delete-button{background:#365F50;color:#E4F4E9}
+@media(max-width:900px){.booking-history-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.booking-page .booking-form{grid-template-columns:1fr;padding:17px}.booking-page .booking-field-full{grid-column:auto}.booking-page .booking-form-actions button{width:100%}.booking-page .booking-filters{grid-template-columns:1fr}}
+
+/* ROOM DETAILS: use the same authenticated application shell */
+.room-app-layout .room-page{min-width:0;max-width:none;margin-left:0;padding:34px clamp(20px,3vw,42px);background:transparent}
+.room-app-layout .room-header{max-width:1100px;margin:0 auto 24px}
+.room-app-layout .room-details{max-width:1100px;margin:0 auto;padding:0}
+.room-app-layout .room-section{margin-bottom:20px}
+.room-app-layout .room-title-row,.room-app-layout .information-list{border-color:var(--nest-border)}
+.room-app-layout .room-header h1{color:var(--nest-forest)}
+body[data-theme="dark"] .room-app-layout .room-header h1{color:#F0F5F1}
+@media(max-width:900px){.room-app-layout .room-header,.room-app-layout .room-details{max-width:100%}}
