@@ -11,7 +11,7 @@
           href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<body>
+<body data-theme="{{ current_theme|default('light') }}">
 
 <div class="room-page">
 
@@ -237,6 +237,7 @@
 
         {% endif %}
 
+    <footer class="site-footer"><strong>NEST</strong><span>Room Reservation System</span><span>© 2026 Nest. All rights reserved.</span></footer>
     </main>
 
 </div>

@@ -48,11 +48,7 @@
                         <small>{{ session["role"] }}</small>
                     </div>
 
-                    {% if session.get('role') == 'Admin' %}
-    <a href="{{ url_for('admin_bookings') }}" class="manage-bookings-button">
-        Manage Bookings
-    </a>
-{% endif %}
+
                     <a href="{{ url_for('logout') }}" class="logout-button" title="Log out">
                         ➜
                     </a> 
@@ -198,6 +194,7 @@
                 <a href="{{ url_for('my_bookings') }}" class="primary-button">View All</a>
             </div>
 
+            <div class="booking-card-grid">
             {% for booking in bookings %}
             <div class="booking-card">
                 <h3>{{ booking['room_name'] }}</h3>
@@ -214,6 +211,7 @@
             {% else %}
             <p>Your room reservations will appear here.</p>
             {% endfor %}
+            </div>
         </section>
 
         {% endif %}
@@ -263,6 +261,7 @@
 
         {% endif %}
 
+    <footer class="site-footer"><strong>NEST</strong><span>Room Reservation System</span><span>© 2026 Nest. All rights reserved.</span></footer>
     </main>
 </div>
 </body>

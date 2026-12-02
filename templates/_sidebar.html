@@ -6,14 +6,17 @@
 
     <a class="nav-item {{ 'active' if active_page == 'rooms' else '' }}"
        href="{{ url_for('admin_dashboard') if session.get('role') == 'Admin' else url_for('home') }}"
-       title="Rooms">▱</a>
+       title="Rooms"><span>▱</span><span class="nav-label">Rooms</span></a>
 
+{% if session.get('role') == 'Admin' %}
+<a class="nav-item {{ 'active' if active_page == 'manage_bookings' else '' }}" href="{{ url_for('admin_bookings') }}" title="Manage Bookings"><span>▤</span><span class="nav-label">Manage Bookings</span></a>
+{% endif %}
     <a class="nav-item {{ 'active' if active_page == 'schedule' else '' }}"
        href="{{ url_for('schedule') }}"
-       title="Schedule">▦</a>
+       title="Schedule"><span>▦</span><span class="nav-label">Schedule</span></a>
 
     <a class="nav-item settings {{ 'active' if active_page == 'settings' else '' }}"
-       href="{{ url_for('settings') }}" title="Settings">⚙</a>
+       href="{{ url_for('settings') }}" title="Settings"><span>⚙</span><span class="nav-label">Settings</span></a>
 <script>
     // Apply the signed-in user's saved theme on every page using this sidebar.
     document.body.dataset.theme = {{ current_theme|default('light')|tojson }};
