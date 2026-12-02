@@ -1,21 +1,11 @@
-{# Sidebar. Set which icon is highlighted by wrapping the include:
-   {% with active_page='schedule' %}{% include "_sidebar.html" %}{% endwith %} #}
-<!-- SIDEBAR -->
+{# Sidebar navigation. Set active_page when including this template. #}
 <aside class="sidebar">
-    <div class="sidebar-logo"><img src="{{ url_for('static', filename='images/nest-logo.png') }}" alt="Nest logo"></div>
-
-    <a class="nav-item {{ 'active' if active_page == 'rooms' else '' }}"
-       href="{{ url_for('admin_dashboard') if session.get('role') == 'Admin' else url_for('home') }}"
-       title="Rooms">▱</a>
-
-    <a class="nav-item {{ 'active' if active_page == 'schedule' else '' }}"
-       href="{{ url_for('schedule') }}"
-       title="Schedule">▦</a>
-
-    <a class="nav-item settings {{ 'active' if active_page == 'settings' else '' }}"
-       href="{{ url_for('settings') }}" title="Settings">⚙</a>
-<script>
-    // Apply the signed-in user's saved theme on every page using this sidebar.
-    document.body.dataset.theme = {{ current_theme|default('light')|tojson }};
-</script>
+<a class="sidebar-logo" href="{{ url_for('admin_dashboard') if session.get('role') == 'Admin' else url_for('home') }}" aria-label="Nest home"><img src="{{ url_for('static', filename='images/nest-logo.png') }}" alt="Nest logo"></a>
+<nav class="sidebar-navigation" aria-label="Main navigation">
+<a class="nav-item {{ 'active' if active_page == 'rooms' else '' }}" href="{{ url_for('admin_dashboard') if session.get('role') == 'Admin' else url_for('home') }}" title="Room overview" aria-label="Room overview"><span class="nav-icon">▱</span><span class="nav-label">Room Overview</span></a>
+<a class="nav-item {{ 'active' if active_page == 'schedule' else '' }}" href="{{ url_for('schedule') }}" title="Schedule" aria-label="Schedule"><span class="nav-icon">▦</span><span class="nav-label">Schedule</span></a>
+{% if session.get('role') == 'Admin' %}<a class="nav-item {{ 'active' if active_page == 'manage-bookings' else '' }}" href="{{ url_for('admin_bookings') }}" title="Manage Bookings" aria-label="Manage Bookings"><span class="nav-icon">▤</span><span class="nav-label">Manage Bookings</span></a>{% endif %}
+</nav>
+<a class="nav-item settings {{ 'active' if active_page == 'settings' else '' }}" href="{{ url_for('settings') }}" title="Settings" aria-label="Settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></a>
 </aside>
+<script>document.body.dataset.theme = {{ current_theme|default('light')|tojson }};</script>
