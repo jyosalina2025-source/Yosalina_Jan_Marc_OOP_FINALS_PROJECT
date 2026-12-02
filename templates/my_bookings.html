@@ -8,8 +8,9 @@
 </head>
 <body data-theme="{{ current_theme|default('light') }}">
 {% include "_flash.html" %}
-
-<div class="main-content">
+<div class="app-layout">
+{% with active_page="rooms" %}{% include "_sidebar.html" %}{% endwith %}
+<main class="main-content">
     <header class="topbar">
         <h1>My Bookings</h1>
         <a href="{{ url_for('home') }}" class="back-button" aria-label="Back to dashboard" title="Back">⬅</a>
@@ -112,6 +113,7 @@
 
         <p id="noBookingsFound" style="display: none;">No matching reservations found.</p>
 
+        <div class="booking-card-grid">
         {% for booking in bookings %}
         <div class="booking-card"
              data-room="{{ booking['room_name']|lower }}"
@@ -151,8 +153,11 @@
         {% else %}
         <p>You have no reservations yet.</p>
         {% endfor %}
+        </div>
     </section>
     {% endif %}
+    <footer class="site-footer"><strong>NEST</strong><span>Room Reservation System</span><span>© 2026 Nest. All rights reserved.</span></footer>
+</main>
 </div>
 
 <script>
