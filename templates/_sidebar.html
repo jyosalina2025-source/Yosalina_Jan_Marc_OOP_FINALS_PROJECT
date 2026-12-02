@@ -4,7 +4,7 @@
 <nav class="sidebar-navigation" aria-label="Main navigation">
 <a class="nav-item {{ 'active' if active_page == 'rooms' else '' }}" href="{{ url_for('admin_dashboard') if session.get('role') == 'Admin' else url_for('home') }}" title="Room overview" aria-label="Room overview"><span class="nav-icon">▱</span><span class="nav-label">Room Overview</span></a>
 <a class="nav-item {{ 'active' if active_page == 'schedule' else '' }}" href="{{ url_for('schedule') }}" title="Schedule" aria-label="Schedule"><span class="nav-icon">▦</span><span class="nav-label">Schedule</span></a>
-{% if session.get('role') == 'Admin' %}<a class="nav-item {{ 'active' if active_page == 'manage-bookings' else '' }}" href="{{ url_for('admin_bookings') }}" title="Manage Bookings" aria-label="Manage Bookings"><span class="nav-icon">▤</span><span class="nav-label">Manage Bookings</span></a>{% endif %}
+{% if session.get('role') == 'Admin' %}<a class="nav-item {{ 'active' if active_page == 'manage-bookings' else '' }}" href="{{ url_for('admin_bookings') }}" title="Manage Bookings" aria-label="Manage Bookings"><span class="nav-icon">▤</span><span class="nav-label">Manage Bookings</span></a>{% elif session.get('role') in ['Student', 'Faculty'] %}<a class="nav-item {{ 'active' if active_page == 'bookings' else '' }}" href="{{ url_for('my_bookings') }}" title="My Bookings" aria-label="My Bookings"><span class="nav-icon">▤</span><span class="nav-label">My Bookings</span></a>{% endif %}
 </nav>
 <a class="nav-item settings {{ 'active' if active_page == 'settings' else '' }}" href="{{ url_for('settings') }}" title="Settings" aria-label="Settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></a>
 </aside>
