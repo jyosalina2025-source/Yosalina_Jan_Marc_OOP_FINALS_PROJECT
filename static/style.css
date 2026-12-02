@@ -2077,3 +2077,72 @@ body[data-theme="dark"] .admin-purpose-reserved {
     border-top-color: #40577a;
     color: #bdcbe0;
 }
+
+/* FRESH NEST UI REFRESH */
+:root{--nest-forest:#174A45;--nest-teal:#4F9D89;--nest-mint:#E5F2EB;--nest-cream:#FAF7F0;--nest-coral:#EF927D;--nest-gold:#E9BE68;--nest-ink:#263B38;--nest-muted:#71827D;--nest-border:#DCE7E0}
+body{background:var(--nest-cream);color:var(--nest-ink)}
+.sidebar{width:224px;padding:22px 15px;align-items:stretch;background:var(--nest-forest)}
+.sidebar-logo{align-self:center;margin-bottom:18px}
+.nav-item{width:100%;min-height:46px;height:auto;display:flex;align-items:center;justify-content:flex-start;gap:13px;padding:10px 14px;color:#D0E1D9;font-size:15px;border-radius:11px}
+.nav-item:hover{background:rgba(255,255,255,.1);color:#fff}.nav-item.active{background:#32685D;color:#fff;box-shadow:inset 3px 0 0 var(--nest-gold)}
+.settings{margin-top:auto}.main-content{margin-left:224px}
+.primary-button,.reserve-button,.booking-form button,.room-section form button,.settings-primary-button,.auth-card button{background:var(--nest-teal);color:#fff;border-radius:11px;min-height:44px;padding:12px 20px;transition:transform .18s,background .18s}
+.primary-button:hover,.reserve-button:hover,.booking-form button:hover,.settings-primary-button:hover,.auth-card button:hover{background:var(--nest-forest);transform:translateY(-1px)}
+.room-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;border:0;background:transparent}
+.room-card{min-height:116px;padding:16px 12px 30px;border:1px solid var(--nest-border);border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(23,74,69,.045)}
+.room-card:hover{background:#F2F8F4;outline:2px solid #9ACDBA}.room-card h3{margin-bottom:5px;font-size:14px;font-weight:650}
+.room-card>p:not(.room-capacity){margin:4px 0 0;color:var(--nest-muted);font-size:11px}
+.room-dot{margin-bottom:7px}.room-dot.available{background:#DDF2E6}.room-dot.available:after{background:#329B70}
+.room-dot.in-use,.room-dot.unavailable{background:#FCE4E3}.room-dot.in-use:after,.room-dot.unavailable:after{background:#D95D5D}
+.room-dot.partial{background:#FFF0D5}.room-dot.partial:after{background:#D99B35}
+.room-status{font-size:10px;font-weight:650;padding:5px 8px;border-radius:20px}
+.room-status.available{background:#E2F3E9;color:#24734F}.room-status.in-use-label{background:#FCE8E7;color:#B43F43}
+.room-status.maintenance{background:#FFF0DF;color:#A65B20}.room-status.partial{background:#FFF2D8;color:#94610D}
+.room-slots{width:100%;padding:0;margin:8px 0 0;list-style:none;font-size:10px}.room-slots li{border-radius:6px;padding:3px 5px;margin-top:3px;background:#F4F6F4}
+.booking-card-grid,.admin-booking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.booking-card,.admin-booking-card{margin:0;padding:18px;border:1px solid var(--nest-border);border-radius:14px;box-shadow:0 4px 14px rgba(23,74,69,.055);min-width:0}
+.booking-card h3,.admin-booking-card h3{margin-bottom:10px;font-size:16px}.booking-card p,.admin-booking-card p{margin:8px 0;line-height:1.5;font-size:13px}
+.admin-purpose-highlight{padding:14px;border-radius:12px;background:#EEF6F0;border:1px solid #D7E9DC;border-left:4px solid var(--nest-teal);margin:12px 0 14px}
+.admin-purpose-label{color:var(--nest-forest);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.admin-purpose-category{background:#DDEFE5;color:#285F4E;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
+.admin-purpose-description{color:var(--nest-ink);font-weight:600;font-size:14px!important;margin:10px 0 0!important}
+.admin-booking-filters input,.admin-booking-filters select,.booking-filters input,.booking-filters select{border-color:var(--nest-border);border-radius:10px;min-height:44px}
+.booking-actions button,.cancel-button,.delete-button{min-height:42px;padding:11px 18px;border-radius:9px}
+.back-button,.close-button,.date-selector button,.date-nav{min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-size:23px}
+.manage-bookings-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:10px;background:var(--nest-teal);color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.site-footer{margin:34px 0 0;padding:20px 24px;border-top:1px solid var(--nest-border);color:var(--nest-muted);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px}
+.site-footer strong{color:var(--nest-forest);letter-spacing:.08em}
+.auth-container{min-height:100vh;padding:30px;background:radial-gradient(circle at 15% 15%,#DDEFE5 0,transparent 34%),linear-gradient(135deg,#FAF7F0,#EEF5EF)}
+.auth-shell{width:min(920px,100%);min-height:560px;display:grid;grid-template-columns:.95fr 1.05fr;overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 22px 65px rgba(23,74,69,.13)}
+.auth-brand-panel{padding:48px 42px;background:linear-gradient(150deg,#174A45,#28685B);color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth-brand-mark{font-size:14px;font-weight:800;letter-spacing:.18em}.auth-brand-panel h2{max-width:340px;font-size:34px;line-height:1.15;margin:0 0 14px;color:#fff}
+.auth-brand-panel p{color:#D5E8DF;line-height:1.7;max-width:330px}.auth-brand-note{color:#C4DCD1;font-size:12px}
+.auth-card{width:auto;padding:52px clamp(28px,5vw,58px);border-radius:0;box-shadow:none;align-self:center}
+.auth-card h1{color:var(--nest-forest);text-align:left;font-size:27px;margin:0 0 8px}.auth-card h2,.auth-card>p{text-align:left}
+.auth-card>p{color:var(--nest-muted);line-height:1.6}.auth-card form{gap:9px}
+.auth-card label{color:var(--nest-ink);font-weight:650;font-size:13px;margin-top:5px}
+.auth-card input,.auth-card select{min-height:46px;border:1px solid var(--nest-border);border-radius:10px;padding:12px 14px;font:inherit;background:#FBFCFA}
+.auth-card input:focus,.auth-card select:focus{outline:0;border-color:var(--nest-teal);box-shadow:0 0 0 3px rgba(79,157,137,.15)}
+.auth-card button{margin-top:10px;font-weight:700}.auth-card a{color:var(--nest-forest);font-weight:700}
+.auth-flash{padding:10px 12px;background:#FFF0E9;border:1px solid #F3D1C6;color:#934E3F;border-radius:9px}
+body[data-theme="dark"]{background:#142622;color:#E8F0EB}
+body[data-theme="dark"] .main-content,body[data-theme="dark"] .rooms-section,body[data-theme="dark"] .room-page{background:#142622;color:#E8F0EB}
+body[data-theme="dark"] h1,body[data-theme="dark"] h2,body[data-theme="dark"] h3,body[data-theme="dark"] .booking-card h3,body[data-theme="dark"] .admin-booking-card h3{color:#F0F5F1}
+body[data-theme="dark"] .room-card,body[data-theme="dark"] .booking-card,body[data-theme="dark"] .admin-booking-card,body[data-theme="dark"] .settings-card,body[data-theme="dark"] .booking-form,body[data-theme="dark"] .profile,body[data-theme="dark"] .date-selector,body[data-theme="dark"] .information-list,body[data-theme="dark"] .reserve-footer{background:#203A34;color:#E8F0EB;border-color:#36564D}
+body[data-theme="dark"] .room-card:hover{background:#294A40;outline-color:#6CB69D}
+body[data-theme="dark"] .room-card p,body[data-theme="dark"] .booking-card p,body[data-theme="dark"] .admin-booking-card p,body[data-theme="dark"] .section-heading p,body[data-theme="dark"] .live-indicator,body[data-theme="dark"] .room-capacity{color:#C1D2C9}
+body[data-theme="dark"] .admin-purpose-highlight{background:#29483F;border-color:#456B5D;border-left-color:#75C3A5}
+body[data-theme="dark"] .admin-purpose-label,body[data-theme="dark"] .admin-purpose-description{color:#F0F6F1}
+body[data-theme="dark"] .admin-purpose-category{background:#365F50;color:#E4F4E9}
+body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#192F2A!important;color:#F0F5F1!important;border-color:#456258!important}
+body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#A9BEB4!important}
+body[data-theme="dark"] .information-item{border-color:#36564D}body[data-theme="dark"] .information-item strong{color:#E8F0EB}
+body[data-theme="dark"] .info-icon{background:#2B4A41;color:#BFE2D0}
+body[data-theme="dark"] .site-footer{border-color:#36564D;color:#B8CBC1}body[data-theme="dark"] .site-footer strong{color:#BFE2D0}
+body[data-theme="dark"] .close-button,body[data-theme="dark"] .back-button{background:#315449;color:#F0F5F1}
+body[data-theme="dark"] .room-status.available{background:#285541;color:#C6F0D6}
+body[data-theme="dark"] .room-status.in-use-label{background:#633B3B;color:#FFD7D3}
+body[data-theme="dark"] .room-status.maintenance{background:#654B2D;color:#FFE5B8}
+body[data-theme="dark"] .room-status.partial{background:#65552E;color:#FFE9B2}
+@media(max-width:900px){.sidebar{width:76px;align-items:center;padding:18px 10px}.sidebar .nav-item{width:46px;justify-content:center;padding:9px;font-size:21px}.sidebar .nav-item .nav-label{display:none}.main-content{margin-left:76px;padding:24px 18px}.booking-card-grid,.admin-booking-grid{grid-template-columns:1fr}.site-footer{flex-wrap:wrap}.auth-shell{grid-template-columns:1fr;max-width:520px}.auth-brand-panel{min-height:210px;padding:28px}.auth-brand-panel h2{font-size:25px}}
+@media(max-width:520px){.auth-container{padding:12px}.auth-card{padding:30px 22px}.room-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.room-card{min-height:108px}.site-footer{padding:16px 4px}}
