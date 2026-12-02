@@ -114,6 +114,7 @@
 
         <p id="noBookingsFound" style="display: none;">No matching reservations found.</p>
 
+        <div class="booking-history-grid">
         {% for booking in bookings %}
         <div class="booking-card booking-history-card"
              data-room="{{ booking['room_name']|lower }}"
@@ -153,6 +154,7 @@
         {% else %}
         <p>You have no reservations yet.</p>
         {% endfor %}
+        </div>
     </section>
     {% endif %}
 </main>
