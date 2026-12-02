@@ -2241,7 +2241,7 @@ body[data-theme="dark"] .booking-history-card .delete-button{background:#365F50;
 @media(max-width:650px){.booking-page .booking-form{grid-template-columns:1fr;padding:17px}.booking-page .booking-field-full{grid-column:auto}.booking-page .booking-form-actions button{width:100%}.booking-page .booking-filters{grid-template-columns:1fr}}
 
 /* ROOM DETAILS: use the same authenticated application shell */
-.room-app-layout .room-page{min-width:0;max-width:none;margin-left:0;padding:0;background:transparent}
+.room-app-layout .room-page{min-width:0;max-width:none;margin-left:0;padding:34px clamp(20px,3vw,42px);background:transparent}
 .room-app-layout .room-header{max-width:1100px;margin:0 auto 24px}
 .room-app-layout .room-details{max-width:1100px;margin:0 auto;padding:0}
 .room-app-layout .room-section{margin-bottom:20px}
