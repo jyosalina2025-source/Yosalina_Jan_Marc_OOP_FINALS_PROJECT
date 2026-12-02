@@ -13,7 +13,9 @@
 
 <body>
 
-<div class="room-page">
+<div class="app-layout room-app-layout">
+    {% with active_page="rooms" %}{% include "_sidebar.html" %}{% endwith %}
+    <main class="main-content room-page">
 
     <!-- HEADER -->
     <header class="room-header">
