@@ -11,7 +11,7 @@
           href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<body>
+<body data-theme="{{ current_theme|default('light') }}">
 
 <div class="room-page">
 
